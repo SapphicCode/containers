@@ -13,7 +13,7 @@
 }:
 n2cPkgs.nix2container.buildImage {
   name = "git.sapphiccode.net/SapphicCode/declarative-containers/${name}";
-  tag = "v${pkg.version}${lib.optionalString includeDebug "-debug"}";
+  tag = "v${pkg.meta.version}${lib.optionalString includeDebug "-debug"}";
   layers =
     [
       (import ./container-layer-default.nix {inherit pkgs n2cPkgs;})
@@ -35,7 +35,7 @@ n2cPkgs.nix2container.buildImage {
     User = "nobody";
     Labels = {
       "org.opencontainers.image.source" = "https://git.sapphiccode.net/SapphicCode/containers";
-      "org.opencontainers.image.version" = "${pkg.version}";
+      "org.opencontainers.image.version" = "${pkg.meta.version}";
     };
   };
 }
